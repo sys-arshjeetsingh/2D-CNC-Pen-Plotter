@@ -1,87 +1,118 @@
-# Software Setup and Operation
+# Benbox Software Setup and Operation
 
-This project used **Benbox Laser Engraver v3.7.99** to prepare drawings and control the Arduino-based plotter. Although the application is named a laser engraver, this build uses its **Servo** mode to operate a pen-lift mechanism.
+I used **Benbox Laser Engraver v3.7.99** to prepare drawings and control my Arduino-based pen plotter. Although the application is named a laser engraver, my project uses its **Servo** mode to operate a pen-lift mechanism.
 
-## Software and files
+## 1. Files from my original setup
 
-The original setup folder shown during development contained:
+The setup folder I used contained these files:
 
-| File | Type | Role / status |
+| File | Type | What I used it for |
 |---|---|---|
-| `Benbox.exe` | Windows application | Benbox application launcher |
-| `Driver.exe` | Windows application | Appears to be a driver installer from its filename; exact driver and version must be verified |
-| `firmware laser.hex` | Intel HEX firmware | Firmware file shown with the original setup files; confirm it is the exact firmware used by the working pen plotter before flashing |
+| `Benbox.exe` | Windows application | Launching Benbox |
+| `Driver.exe` | Windows application | Driver installer; exact driver/version still needs verification |
+| `firmware laser.hex` | Intel HEX firmware | Firmware file shown with the setup; exact compatibility still needs confirmation |
 
-The original Benbox interface screenshot displays version **V3.7.99**. The firmware selection dialog shows the controller profile `UNO(328p)/Benbox Laser 123567/Makeblock Orion`.
+The application screenshot shows version **V3.7.99**. I have not included the third-party Windows executables in this repository. Before running any installer, verify its source and purpose. In particular, do not run `Driver.exe` simply because of its filename.
 
-> **Safety and provenance:** These are third-party Windows executables and firmware. This repository documents the files used; it does not redistribute them. Obtain them from the original trusted source or the original project archive, check that the files are safe, and follow their applicable licence terms. Do not download similarly named files from untrusted mirrors. Do not run `Driver.exe` unless you have verified its source and purpose.
+## 2. Connecting the Arduino
 
-## Installation on Windows
+1. Connect the Arduino Uno to the computer using a USB cable.
+2. Open Windows **Device Manager**.
+3. Expand **Ports (COM & LPT)** and identify the COM port assigned to the Arduino.
+4. Launch `Benbox.exe`.
+5. Select the detected serial port in Benbox.
 
-The following is a cautious setup outline based on the files and workflow available from the original build. Exact installer prompts may differ.
+The COM port number can differ between computers. My firmware-update screenshot shows **COM7**, but that is the port assigned on my computer, not a fixed setting for every installation.
 
-1. Obtain the original Benbox package and verify its source.
-2. If the package contains a driver installer, first identify which USB-serial driver it installs. Install it only if required for the Arduino to appear as a COM port and only after verifying the installer.
-3. Connect the Arduino Uno to the computer using a suitable USB cable.
-4. Open Windows **Device Manager** and check **Ports (COM & LPT)** to identify the COM port assigned to the Arduino. The port number varies by computer; do not assume it will be COM3 or COM7.
-5. Launch `Benbox.exe`. If Windows blocks the application or reports a missing dependency, resolve that using a trusted source rather than downloading random DLL files.
-6. In Benbox, select the detected serial port.
-7. Open the firmware update dialog only when you have confirmed the correct firmware file and controller profile for this machine.
+## 3. Firmware upload through Benbox
 
-## Uploading the Benbox firmware
+I used Benbox's built-in **Update Firmware** dialog to upload firmware to the Arduino Uno.
 
-The builder reports uploading the firmware through Benbox's built-in updater rather than compiling a custom Arduino sketch.
+The controller profile visible in my setup was:
 
-1. Connect the Arduino Uno over USB and identify its current COM port.
+```text
+UNO(328p)/Benbox Laser 123567/Makeblock Orion
+```
+
+My recorded workflow was:
+
+1. Connect the Arduino Uno and identify its COM port.
 2. Open Benbox's **Update Firmware** dialog.
-3. Select the Arduino's COM port.
-4. Select the controller profile shown in the original setup: `UNO(328p)/Benbox Laser 123567/Makeblock Orion`.
-5. Choose the verified `.hex` firmware file.
-6. Start the update and wait for the application to report completion. Do not disconnect the board during flashing.
+3. Select the detected COM port.
+4. Select the controller profile shown above.
+5. Choose the firmware HEX file.
+6. Start the update and wait for the process to finish before disconnecting the board.
 
-**Important:** The file previously shown was named `firmware laser.hex`, but its exact version, provenance, and compatibility with the final servo-based plotter have not yet been independently verified. Do not flash it until you have confirmed it is the original firmware that successfully operated this machine. A HEX file is compiled firmware, not editable Arduino source code.
+> **Firmware note:** The original setup folder contained a file named `firmware laser.hex`. I still need to verify that this is the exact firmware used by the final servo-based pen plotter and confirm its source/version before including it as a downloadable project file. A HEX file is compiled firmware, not the editable Arduino sketch.
 
-## Preparing and running a drawing
+## 4. Preparing a drawing
 
-The builder confirms using Benbox to:
-- Import an image.
-- Draw directly in the application.
+Benbox lets me prepare a job in more than one way:
+
+- Import an image into the workspace.
+- Draw shapes directly in the application.
 - Add text.
-- Select the connected serial port.
-- Configure job parameters.
-- Select **Servo** mode for the pen-lift mechanism.
+- Configure the job before sending it to the machine.
 
-Typical operating sequence:
+After preparing the design, I select the connected serial port and check the workspace/preview before starting a plot.
+
+## 5. Axis and servo configuration shown in my setup
+
+One of my Benbox screenshots shows the configuration panel with these displayed values:
+
+| Setting | X | Y |
+|---|---:|---:|
+| STEP | 2 | 3 |
+| DIR | 5 | 6 |
+| MIN | -1 | -1 |
+| MAX | -1 | -1 |
+| PPM | 1020 | 1020 |
+
+The same panel displays:
+
+| Setting | Displayed value |
+|---|---:|
+| LASER | 12 / 12 |
+| SERVO | 11 / 12 |
+| FEED RATE | 1500 |
+
+These are the values visible in my screenshot, not a guarantee that they will work on another machine or firmware build. I have not independently verified every field's meaning or whether the values are firmware defaults, editable pin assignments, or calibration settings. Check the actual machine and firmware before changing them.
+
+## 6. Selecting Servo mode and plotting
+
+My pen-lift mechanism uses the SG90 servo, so I select **Servo** mode rather than Laser mode.
+
+My general plotting workflow is:
 
 1. Open Benbox and connect to the Arduino through its COM port.
-2. Import an image, or create a drawing/text inside Benbox.
-3. Set the job's engraving/carving options as required by the installed firmware.
-4. Select **Servo** mode (rather than Laser mode) for the pen-up/pen-down mechanism.
-5. Check the preview and confirm the drawing fits within the machine's physical travel.
-6. Test pen-up and pen-down movement and axis direction with the pen clear of the paper.
-7. Run a small test design before attempting a larger drawing.
+2. Import an image, or create a drawing/text in the workspace.
+3. Check the design position and size against the machine's available travel.
+4. Select Servo mode for the pen mechanism.
+5. Check pen lift/lower behaviour and axis movement with the pen clear of the paper.
+6. Run a small test design first.
+7. Start the full drawing only after the test behaves as expected.
 
-The Benbox screenshots show controls labelled **Low light**, **Intensity**, **Speed**, **Time**, **Step**, and **Carve Mode**, as well as **Discrete/Continuous** and **Laser/Servo** choices. Their correct values depend on the firmware and machine calibration. The values visible in a screenshot should not be treated as verified settings for this plotter. In particular, laser intensity settings are not a measure of pen pressure.
+The interface also displays controls such as **Low light**, **Intensity**, **Speed**, **Time**, **Step**, **Carve Mode**, and **Discrete/Continuous**. I have not documented validated values for all of these controls. In particular, laser intensity should not be interpreted as pen pressure.
 
-## Arduino IDE
+## 7. Arduino IDE
 
-Arduino IDE was available in the development workflow, but the builder reports that the final firmware was uploaded through Benbox. This repository therefore does not claim to contain a custom Arduino sketch. If the original editable `.ino` source is later recovered, add it under `firmware/source/` and document its origin and required libraries.
+Arduino IDE was part of the tools available during development, but I uploaded the firmware for the final machine through Benbox. I have not added a custom `.ino` sketch because I have not recovered the original editable source code.
 
-## Troubleshooting checklist
+## 8. Troubleshooting notes
 
-- **Arduino COM port not shown:** Check the USB cable, try another USB port, and inspect Device Manager. Install a verified USB-serial driver only if Windows needs one.
-- **Benbox cannot connect:** Close other serial-terminal/programming applications that may be using the same COM port, then reconnect and reselect the port.
-- **Firmware update fails:** Recheck the COM port, board selection, firmware provenance, and compatibility. Do not repeatedly flash random firmware files.
-- **Pen does not lift/lower:** Confirm Servo mode is selected and verify the servo wiring and firmware compatibility. Do not assume a pin number or servo angle; obtain it from the actual build.
-- **Drawing is mirrored or axes move in the wrong direction:** Stop the job and verify the machine's axis orientation and configuration before continuing.
-- **Drawing is out of bounds:** Reduce the design size and confirm the usable travel area before running it again.
+- **Arduino COM port does not appear:** Check the USB cable and Device Manager. Install a verified USB-serial driver only if Windows requires one.
+- **Benbox cannot connect:** Check that the selected COM port is correct and that another application is not using it.
+- **Firmware update fails:** Recheck the port, controller profile, firmware file, and compatibility. Do not try random HEX files.
+- **Pen does not lift or lower:** Confirm Servo mode and inspect the actual servo wiring and firmware compatibility.
+- **Axes move in the wrong direction:** Stop the job and verify the axis configuration before continuing.
+- **Drawing goes beyond the working area:** Reduce the design size and confirm the machine's usable travel.
 
-## Details still to add
+## 9. Items I still need to verify
 
-- Original trusted download/source for Benbox v3.7.99.
-- Verified purpose and version of `Driver.exe`.
-- Confirmation that `firmware laser.hex` is the exact firmware used for the final plotter.
-- Actual successful COM-port connection and firmware-update procedure.
-- Tested Benbox parameter values for this machine.
-- Supported image formats and any conversion limitations.
-- Screenshots of the actual setup and a link to the working demonstration video.
+- Original trusted source for Benbox v3.7.99.
+- Exact purpose/version of `Driver.exe`.
+- Source and compatibility of `firmware laser.hex`.
+- Supported image formats.
+- Tested job settings for my machine.
+- Exact servo pen-up and pen-down angles.
+- A video link showing the complete plotting process.
