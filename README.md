@@ -101,4 +101,4 @@ Dr. B. R. Ambedkar National Institute of Technology, Jalandhar
 
 ## License
 
-No license has been added yet. Until I choose and add one, reuse and redistribution permissions are not granted by this repository.
+This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute the project, including for commercial purposes, provided that the copyright and license notice are included with substantial copies of the software.
