@@ -19,6 +19,18 @@ The final machine takes a drawing prepared in **Benbox Laser Engraver v3.7.99** 
 | Power used | 12 V, 2.5 A DC adapter |
 | Drawing/control software | Benbox Laser Engraver v3.7.99 |
 
+## Final build
+
+This is the improved version I built in Class 10, with separate stepper motors driving the X and Y axes and an SG90 servo operating the pen-lift mechanism.
+
+![Final 2D CNC pen plotter](media/final.png)
+
+## Working demonstration
+
+The video below shows the final version in operation.
+
+[**▶ Watch the working demonstration (MP4)**](media/caa6c925-1473-479d-9d05-a67c0c4efa45.mp4)
+
 ## How it works
 
 I prepare a design in Benbox by importing an image or creating the drawing/text directly in the application. The Arduino Uno runs the compatible Benbox firmware and communicates with the computer over USB. The CNC Shield and A4988 drivers control the two stepper motors, while the SG90 servo raises and lowers the pen.
@@ -30,6 +42,8 @@ The machine is intended for pen plotting on paper, so I use the software's **Ser
 ### 1. First prototype — Class 7
 
 I made a small working prototype to test the basic idea of moving a pen in two dimensions. For this version, I reused the small motors from an old hard-disk drive. This was my first experiment with building a computer-controlled drawing mechanism.
+
+![First 2D CNC plotter prototype](media/first_prototype.jpeg)
 
 ### 2. Improved plotter — Class 10
 
@@ -64,7 +78,7 @@ I uploaded the firmware through Benbox's **Update Firmware** dialog. The control
 UNO(328p)/Benbox Laser 123567/Makeblock Orion
 ```
 
-The COM port depends on the computer; the screenshots from my setup show COM7. See the [Benbox setup and operation guide](software/README.md) for the workflow and the settings visible in my screenshots.
+The COM port depends on the computer; the screenshots from my setup show COM7. See the [Benbox setup and operation guide](software/README.md) for the workflow and the settings visible in my screenshots. For installation instructions, see the [Benbox installation guide](software/Benbox/README.md).
 
 ## Power
 
@@ -74,11 +88,8 @@ I powered the final build using a **12 V, 2.5 A DC adapter**. I also considered 
 
 - [Hardware and mechanical construction](docs/hardware.md)
 - [Benbox software setup and operation](software/README.md)
+- [Benbox installation guide](software/Benbox/README.md)
 - [Firmware notes and upload procedure](firmware/README.md)
-
-## Working demonstration
-
-I have a video of the plotter working. I will add its link here when I publish or share the video.
 
 ## Details I still need to document
 
@@ -91,7 +102,6 @@ Some implementation details were not recorded during the original build. I would
 - Pen-up and pen-down servo angles.
 - Steps-per-millimetre and other calibration values.
 - The exact firmware file and its source/version.
-- A link to the working demonstration video.
 
 ## Author
 
