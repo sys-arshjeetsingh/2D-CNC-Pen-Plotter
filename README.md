@@ -4,7 +4,7 @@ I built this 2D CNC pen plotter as a hands-on project to explore electronics, mo
 
 The final machine takes a drawing prepared in **Benbox Laser Engraver v3.7.99** and reproduces it on paper by moving a pen along the X and Y axes.
 
-> This repository is my project record: it covers the two development stages, the hardware I used, and the software workflow. I have kept details that I have not verified (such as exact motor ratings and calibration values) clearly marked instead of guessing them.
+> This repository is my project record: it covers the two development stages, the hardware I used, and the software workflow.
 
 ## Project at a glance
 
@@ -90,18 +90,6 @@ I powered the final build using a **12 V, 2.5 A DC adapter**. I also considered 
 - [Benbox software setup and operation](software/README.md)
 - [Benbox installation guide](software/Benbox/README.md)
 - [Firmware notes and upload procedure](firmware/README.md)
-
-## Details I still need to document
-
-Some implementation details were not recorded during the original build. I would rather leave these open than publish guessed values:
-
-- Exact NEMA 17 model and rated current.
-- A4988 current-limit and microstepping settings.
-- Verified wiring/pin map for the assembled machine.
-- Threaded-rod pitch, rod dimensions, and usable drawing area.
-- Pen-up and pen-down servo angles.
-- Steps-per-millimetre and other calibration values.
-- The exact firmware file and its source/version.
 
 ## Author
 
