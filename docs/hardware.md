@@ -1,53 +1,66 @@
 # Hardware and Mechanical Construction
 
-This document records the hardware details confirmed by the builder. Unknown electrical and dimensional values are intentionally left unspecified.
+This page documents the components and construction choices I used for the final 2D CNC pen plotter. I have separated confirmed build details from values that I did not record.
 
-## Controller and motion electronics
+## 1. Controller and electronics
 
-| Component | Quantity | Confirmed role |
+| Component | Quantity | Role in my build |
 |---|---:|---|
 | Arduino Uno (ATmega328P) | 1 | Main controller |
-| CNC Shield V3 | 1 | Hosts/interfaces the stepper-driver modules |
-| A4988 stepper-driver modules | 2 | Drive the two stepper motors |
-| NEMA 17 stepper motors | 2 | One motor for each axis |
-| SG90 servo | 1 | Raises and lowers the pen |
-| 12 V, 2.5 A DC adapter | 1 | Reported machine power source |
+| CNC Shield V3 | 1 | Holds/interfaces the stepper-driver modules |
+| A4988 stepper-driver modules | 2 | Drive the X- and Y-axis motors |
+| NEMA 17 stepper motors | 2 | Provide motion along the two axes |
+| SG90 servo motor | 1 | Controls pen lift and lowering |
+| 12 V, 2.5 A DC adapter | 1 | Power source I used |
 
-The builder's Benbox firmware selection screen shows the controller option `UNO(328p)/Benbox Laser 123567/Makeblock Orion`. This records the selected software profile; it does not by itself establish the exact firmware source or board wiring.
+I used one NEMA 17 motor for the X-axis and one for the Y-axis. The Arduino Uno was fitted with the CNC Shield V3 and two A4988 driver modules.
 
-## Mechanical construction
+## 2. Mechanical construction
 
-- **Frame:** MDF board of the type commonly used in furniture.
-- **Axis drive:** One threaded rod with nuts for each axis.
-- **Axis guidance:** One smooth rod arranged parallel to the threaded rod for each axis.
-- **Pen mechanism:** A pen/sketching instrument is held in a pen holder; the SG90 servo actuates pen lift/lower.
+I made the frame using MDF board of the type commonly used in household furniture.
 
-The exact coupler type, bearing/bushing arrangement, rod diameter, thread pitch, axis travel, and frame dimensions are not yet documented.
+For each axis, I used:
+- One threaded rod with nuts to drive the moving assembly.
+- One smooth rod placed parallel to the threaded rod to guide the sliding assembly.
 
-## Power
+I reused these rods from scrap material. The pen is held in a pen holder, and the SG90 servo operates the pen-lift mechanism.
 
-The reported supply is a 12 V, 2.5 A DC adapter.
+### Earlier prototype
 
-A LiPo battery was mentioned as a possible alternative, but no cell count, voltage range, discharge rating, protection arrangement, or connector details have been confirmed. Do not treat an unspecified LiPo battery as a drop-in replacement. Verify the supply requirements of the actual board, drivers, motors, and servo, including suitable regulation and protection, before changing the power source.
+Before making the NEMA 17 version, I built a smaller working prototype using small motors salvaged from an old hard-disk drive. That prototype helped me test the basic two-dimensional movement concept. The final version uses NEMA 17 stepper motors instead.
 
-## Wiring and configuration — pending verification
+## 3. Wiring overview
 
-Do not infer pin numbers from a generic CNC Shield V3 diagram. The actual pin map must be transcribed from the assembled machine or its original working configuration.
+The wiring reference I used shows the general arrangement for connecting the X- and Y-axis stepper motors, servo, and optional limit switches to a CNC Shield. The actual pin assignments and connections on my assembled machine still need to be recorded from the physical build.
 
-Record these before publishing a build-ready wiring guide:
+**Important:** Do not use a generic CNC Shield diagram as a substitute for checking the wiring of the actual machine. I have not documented the exact motor coil pairs, servo signal pin, driver current settings, or microstepping jumper positions.
 
-- X-axis step/direction connections and motor coil pairs.
-- Y-axis step/direction connections and motor coil pairs.
-- SG90 signal pin and its power/ground arrangement.
+Before treating this project as a build-from-scratch guide, I still need to verify and add:
+
+- X- and Y-axis step/direction wiring.
+- Motor coil pairs and connector orientation.
+- SG90 signal, power, and ground connections.
 - CNC Shield power input polarity.
-- A4988 orientation, current-limit adjustment, and microstepping jumpers.
-- Whether limit switches are installed and connected.
-- Whether Arduino is powered through USB, the shield, or another regulated supply.
+- A4988 orientation and current-limit adjustment.
+- Microstepping jumper configuration.
+- Whether limit switches were fitted and connected.
 
-## Calibration data — pending
+## 4. Power supply
 
-- Steps per millimetre for X and Y.
-- Thread pitch and any mechanical conversion ratio.
-- Maximum usable X/Y travel.
+I operated the final build using a **12 V, 2.5 A DC adapter**.
+
+I had also considered using a LiPo battery, but I have not confirmed the battery's cell count, voltage range, discharge rating, connector, or protection/regulation requirements. I would verify the electrical requirements of the complete circuit before using a battery; a battery should not be selected based only on a nominal voltage description.
+
+## 5. Mechanical and calibration values not yet recorded
+
+I did not retain reliable measurements for the following, so I have left them unspecified:
+
+- Threaded-rod diameter and pitch.
+- Smooth-rod diameter and length.
+- Frame dimensions and usable X/Y travel.
+- Steps per millimetre for each axis.
 - Pen-up and pen-down servo angles.
-- Benbox speed/step settings used for reliable plotting.
+- NEMA 17 motor model and rated current.
+- A4988 current-limit and microstepping settings.
+
+These values should be measured or recovered from the original working setup before anyone attempts to reproduce the machine.
